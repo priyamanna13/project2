@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daybook — Interactive To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <p class="eyebrow">InternCircle · Project 02</p>
+      <h1>Daybook</h1>
+      <p class="tagline">A calm, focused task list that stays with you across reloads.</p>
+    </header>
+
+    <main class="todo-card" aria-label="Task manager">
+      <form id="form" class="task-form" novalidate>
+        <label for="text" class="visually-hidden">New task</label>
+        <input
+          id="text"
+          type="text"
+          class="task-input"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+          maxlength="200"
+        >
+        <button type="submit" class="add-btn">Add Task</button>
+      </form>
+
+      <div class="toolbar" aria-label="Task controls">
+        <p id="count" class="task-count" aria-live="polite">0 left</p>
+
+        <div class="filter-group" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+
+        <button type="button" id="clear-completed" class="clear-btn">Clear Completed</button>
+      </div>
+
+      <ul id="list" class="task-list" aria-label="Tasks"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p id="empty-title" class="empty-title">Your list is clear</p>
+        <p id="empty-subtitle" class="empty-subtitle">Add a task above or press Enter to begin.</p>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Saved locally in your browser via LocalStorage · Built with HTML5, CSS3 &amp; Vanilla JS</p>
+    </footer>
+  </div>
+</body>
+</html>
